@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DevTask</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="brand">
+                <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16" />
+                </svg>
+                <div>
+                    <h1>Dev<span>Task</span></h1>
+                    <p>Organize seus estudos e projetos de desenvolvimento.</p>
+                </div>
+            </div>
+            <button class="theme-btn" id="themeBtn" aria-label="Alternar tema">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+                </svg>
+            </button>
+        </header>
+
+        <section class="stats">
+            <div class="card stat">
+                <span class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round">
+                        <circle cx="5" cy="6" r="1.6" />
+                        <circle cx="5" cy="12" r="1.6" />
+                        <circle cx="5" cy="18" r="1.6" />
+                        <path d="M10 6h10M10 12h10M10 18h10" />
+                    </svg></span>
+                <div><span class="stat-label">Total</span><strong id="statTotal">0</strong></div>
+            </div>
+            <div class="card stat">
+                <span class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                    </svg></span>
+                <div><span class="stat-label">Pendentes</span><strong id="statPending">0</strong></div>
+            </div>
+            <div class="card stat">
+                <span class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M8 12.5l3 3 5-6" />
+                    </svg></span>
+                <div><span class="stat-label">Concluídas</span><strong id="statDone">0</strong></div>
+            </div>
+        </section>
+
+        <section class="card new-task">
+            <h2><span class="plus-badge">+</span> Nova Tarefa</h2>
+            <form id="taskForm" class="form">
+                <div class="field grow">
+                    <label for="title">Título</label>
+                    <input id="title" type="text" placeholder="Ex: Estudar JavaScript" maxlength="80" required>
+                </div>
+                <div class="field priority">
+                    <label for="priority">Prioridade</label>
+                    <div class="select-wrap">
+                        <span class="dot" id="priorityDot"></span>
+                        <select id="priority">
+                            <option value="baixa">Baixa</option>
+                            <option value="media" selected>Média</option>
+                            <option value="alta">Alta</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-add" type="submit">+ Adicionar</button>
+            </form>
+        </section>
+
+        <section class="card tasks">
+            <div class="tasks-head">
+                <h2>
+                    <svg class="list-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round">
+                        <path d="M3 6h2M8 6h13M3 12h2M8 12h13M3 18h2M8 18h13" />
+                    </svg>
+                    Minhas Tarefas
+                </h2>
+                <div class="filters" id="filters">
+                    <button class="chip active" data-filter="todas">Todas</button>
+                    <button class="chip" data-filter="pendentes">Pendentes</button>
+                    <button class="chip" data-filter="concluidas">Concluídas</button>
+                </div>
+            </div>
+            <ul class="task-list" id="taskList"></ul>
+        </section>
+
+        <footer class="footer">DevTask &nbsp;•&nbsp; Feito com 💜 por um desenvolvedor em constante evolução</footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
