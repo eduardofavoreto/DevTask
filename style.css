@@ -1,24 +1,49 @@
-:root {
+/* ---------- Temas ---------- */
+:root,
+[data-theme="dark"] {
     --bg: #0a0d1a;
     --card: #10142a;
     --card-border: #1d2340;
     --row: #0e1226;
     --text: #f1f2f8;
     --muted: #9aa0bd;
+    --chip: #1a1f3d;
     --purple: #6430f2;
-    --purple-soft: #a78bfa;
     --amber: #f5a30a;
     --green: #1fb86e;
+    --done-bg: #11302f;
+    --done-border: #1b4a40;
+    --b-alta-bg: #3a1fa0;
+    --b-alta-fg: #e3dbff;
+    --b-media-bg: #f5a30a;
+    --b-media-fg: #2a1a00;
+    --b-baixa-bg: #1d3b5c;
+    --b-baixa-fg: #bfe0ff;
+    --b-done-bg: #0f5a3d;
+    --b-done-fg: #b6f3d6;
+    --glow: 0 0 22px #6430f255;
     --radius: 18px;
 }
 
 [data-theme="light"] {
-    --bg: #f4f5fb;
+    --bg: #f3f4fa;
     --card: #ffffff;
-    --card-border: #e2e4f0;
-    --row: #f8f8fd;
+    --card-border: #dfe2f0;
+    --row: #f7f8fd;
     --text: #15182b;
-    --muted: #61668a;
+    --muted: #5d6385;
+    --chip: #eceef8;
+    --done-bg: #e5f6ed;
+    --done-border: #b5e3ca;
+    --b-alta-bg: #e8e0ff;
+    --b-alta-fg: #3a1fa0;
+    --b-media-bg: #ffe9b8;
+    --b-media-fg: #7a4b00;
+    --b-baixa-bg: #d9ecff;
+    --b-baixa-fg: #124a80;
+    --b-done-bg: #c9f0dc;
+    --b-done-fg: #0b5a3a;
+    --glow: 0 4px 14px #6430f240;
 }
 
 * {
@@ -31,7 +56,7 @@ body {
     color: var(--text);
     font-family: "Source Sans 3", system-ui, sans-serif;
     min-height: 100vh;
-    transition: background .2s;
+    transition: background .2s, color .2s;
 }
 
 .app {
@@ -40,10 +65,12 @@ body {
     padding: 32px 24px 24px;
 }
 
+/* ---------- Cabeçalho ---------- */
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
     padding-bottom: 22px;
     border-bottom: 1px solid var(--card-border);
     margin-bottom: 32px;
@@ -53,12 +80,14 @@ body {
     display: flex;
     align-items: center;
     gap: 18px;
+    min-width: 0;
 }
 
 .logo {
     width: 60px;
     height: 60px;
     color: var(--purple);
+    flex-shrink: 0;
 }
 
 h1 {
@@ -79,6 +108,7 @@ h1 span {
 .theme-btn {
     width: 44px;
     height: 44px;
+    flex-shrink: 0;
     border-radius: 10px;
     border: 1px solid var(--card-border);
     background: var(--card);
@@ -92,12 +122,25 @@ h1 span {
     width: 22px;
 }
 
+.icon-sun {
+    display: none;
+}
+
+[data-theme="light"] .icon-sun {
+    display: block;
+}
+
+[data-theme="light"] .icon-moon {
+    display: none;
+}
+
 .card {
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: var(--radius);
 }
 
+/* ---------- Contadores ---------- */
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -128,7 +171,7 @@ h1 span {
 .stat-icon.purple {
     background: var(--purple);
     border-radius: 14px;
-    box-shadow: 0 0 22px #6430f266;
+    box-shadow: var(--glow);
 }
 
 .stat-icon.amber {
@@ -154,6 +197,7 @@ h1 span {
     line-height: 1.1;
 }
 
+/* ---------- Nova tarefa ---------- */
 h2 {
     display: flex;
     align-items: center;
@@ -194,6 +238,7 @@ h2 {
 
 .field.grow {
     flex: 1;
+    min-width: 0;
 }
 
 .field.priority {
@@ -224,9 +269,11 @@ input::placeholder {
 }
 
 input:focus,
-select:focus {
+select:focus,
+button:focus-visible {
     border-color: var(--purple);
     box-shadow: 0 0 0 3px #6430f240;
+    outline: none;
 }
 
 .select-wrap {
@@ -264,7 +311,7 @@ select {
     font-size: 1.2rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 0 22px #6430f255;
+    box-shadow: var(--glow);
     white-space: nowrap;
 }
 
@@ -272,6 +319,7 @@ select {
     filter: brightness(1.12);
 }
 
+/* ---------- Lista ---------- */
 .tasks {
     padding: 18px 20px 20px;
 }
@@ -280,6 +328,7 @@ select {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 14px;
     padding: 0 12px 14px;
 }
 
@@ -295,17 +344,14 @@ select {
 
 .chip {
     border: 0;
-    background: #1a1f3d;
+    background: var(--chip);
     color: var(--muted);
     padding: 12px 26px;
     border-radius: 999px;
     font: inherit;
     font-size: 1.05rem;
     cursor: pointer;
-}
-
-[data-theme="light"] .chip {
-    background: #eceef8;
+    white-space: nowrap;
 }
 
 .chip.active {
@@ -333,13 +379,8 @@ select {
 }
 
 .task.done {
-    background: #11302f;
-    border-color: #1b4a40;
-}
-
-[data-theme="light"] .task.done {
-    background: #e6f7ee;
-    border-color: #b9e6cf;
+    background: var(--done-bg);
+    border-color: var(--done-border);
 }
 
 .check {
@@ -380,6 +421,11 @@ select {
     overflow-wrap: anywhere;
 }
 
+.task-desc {
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
 .task.done .task-title {
     text-decoration: line-through;
     color: var(--muted);
@@ -390,26 +436,27 @@ select {
     border-radius: 999px;
     font-size: 1rem;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .badge.alta {
-    background: #3a1fa0;
-    color: #e3dbff;
+    background: var(--b-alta-bg);
+    color: var(--b-alta-fg);
 }
 
 .badge.media {
-    background: var(--amber);
-    color: #2a1a00;
+    background: var(--b-media-bg);
+    color: var(--b-media-fg);
 }
 
 .badge.baixa {
-    background: #1d3b5c;
-    color: #bfe0ff;
+    background: var(--b-baixa-bg);
+    color: var(--b-baixa-fg);
 }
 
 .badge.concluida {
-    background: #0f5a3d;
-    color: #b6f3d6;
+    background: var(--b-done-bg);
+    color: var(--b-done-fg);
     font-weight: 500;
 }
 
@@ -419,10 +466,11 @@ select {
     color: var(--muted);
     cursor: pointer;
     padding: 6px;
+    border-radius: 8px;
 }
 
 .del:hover {
-    color: #ff6b81;
+    color: #e5384f;
 }
 
 .del svg {
@@ -446,39 +494,176 @@ select {
     font-size: 1rem;
 }
 
-@media (max-width: 800px) {
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
     .stats {
-        grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 16px;
+    }
+
+    .stat {
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .form {
+        gap: 20px;
+    }
+
+    .field.priority {
+        width: 210px;
+    }
+
+    .btn-add {
+        padding: 0 28px;
+    }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+    .app {
+        padding: 20px 14px 16px;
+    }
+
+    .header {
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+    }
+
+    .logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand {
+        gap: 12px;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    .brand p {
+        font-size: .9rem;
+    }
+
+    .stats {
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .stat {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+        padding: 14px 8px;
+    }
+
+    .stat-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .stat-icon svg {
+        width: 22px;
+    }
+
+    .stat-label {
+        font-size: .95rem;
+    }
+
+    .stat strong {
+        font-size: 1.7rem;
+    }
+
+    .new-task {
+        padding: 16px 16px 20px;
+        margin-bottom: 18px;
+    }
+
+    h2 {
+        font-size: 1.25rem;
     }
 
     .form {
         flex-direction: column;
         align-items: stretch;
-        gap: 16px;
+        gap: 14px;
     }
 
     .field.priority {
         width: 100%;
     }
 
-    .tasks-head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
+    input,
+    select,
+    .btn-add {
+        height: 52px;
     }
 
-    .brand p {
+    .tasks {
+        padding: 14px 10px 12px;
+    }
+
+    .tasks-head {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0 6px 12px;
+    }
+
+    .filters {
+        width: 100%;
+    }
+
+    .chip {
+        flex: 1;
+        padding: 11px 6px;
         font-size: .95rem;
     }
 
-    h1 {
-        font-size: 1.9rem;
+    /* cada tarefa: [check] [título + descrição + badge] [lixeira] */
+    .task {
+        display: grid;
+        grid-template-columns: 40px 1fr auto;
+        column-gap: 12px;
+        row-gap: 8px;
+        padding: 12px;
     }
 
-    .task {
-        gap: 14px;
-        padding: 12px 14px;
+    .check {
+        width: 38px;
+        height: 38px;
+        grid-row: 1 / span 2;
+        align-self: center;
+    }
+
+    .task-info {
+        grid-column: 2;
+    }
+
+    .task-title {
+        font-size: 1.15rem;
+    }
+
+    .task-desc {
+        font-size: 1rem;
+    }
+
+    .badge {
+        grid-column: 2;
+        justify-self: start;
+        font-size: .9rem;
+        padding: 3px 12px;
+    }
+
+    .del {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        align-self: center;
+    }
+
+    .footer {
+        font-size: .9rem;
+        margin-top: 22px;
     }
 }
 
