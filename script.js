@@ -1,70 +1,65 @@
-const form = document.getElementById('taskForm');
-const inputTitulo = document.getElementById('title');
-const selectPrioridade = document.getElementById('priority');
-const lista = document.getElementById('taskList');
-
-const nomesPrioridade = { baixa: 'Baixa', media: 'Média', alta: 'Alta' };
-
-const iconeCheck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-
-const iconeLixeira = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+// elementos do html..
+const taskForm = document.querySelector("#taskform");
+const titleInput = document.querySelector("#title");
+const prioritySelect = document.querySelector("#priority");
+const taskList = document.querySelector("#tasklist");
 
 
-let tarefas = [
-    { id: 1, title: 'Aprender sobre APIs', description: 'Estudar e fazer um projeto prático.', priority: 'media', done: true },
-    { id: 2, title: 'Criar meu portfólio no GitHub', description: 'Compartilhar meus projetos.', priority: 'media', done: false },
-    { id: 3, title: 'Estudar Node.js', description: 'Aprender o básico do backend.', priority: 'alta', done: false },
-];
+let tasks = [];
 
 
-function mostrarTarefas() {
-    lista.replaceChildren();
+//função para renderizar as tarefas na tela
+function renderTasks() {
 
-    tarefas.forEach((tarefa) => {
-        // 1. o cartão
-        const li = document.createElement('li');
-        li.classList.add('task');
-        if (tarefa.done) {
-            li.classList.add('done');
-        }
+    //limpa a lista de tarefas antes de renderizar novamente
+    taskList.innerHTML = "";
 
-        // 2. o botão de check
-        const botaoCheck = document.createElement('button');
-        botaoCheck.classList.add('check');
-        botaoCheck.innerHTML = iconeCheck;
+    tasks.forEach(function (task) {
+        const li = document.createElement("li");
 
-        // 3. título e descrição
-        const info = document.createElement('div');
-        info.classList.add('task-info');
+        li.classList.add("task-item");
 
-        const titulo = document.createElement('div');
-        titulo.classList.add('task-title');
-        titulo.textContent = tarefa.title;
+        const title = document.createElement("span");
 
-        const descricao = document.createElement('div');
-        descricao.classList.add('task-desc');
-        descricao.textContent = tarefa.description;
+        title.textContent = task.title;
 
-        info.append(titulo, descricao);
+        const priority = document.createElement("span");
 
-        // 4. o selo (badge)
-        const selo = document.createElement('span');
-        selo.classList.add('badge');
-        if (tarefa.done) {
-            selo.classList.add('concluida');
-            selo.textContent = 'Concluída';
-        } else {
-            selo.classList.add(tarefa.priority);
-            selo.textContent = nomesPrioridade[tarefa.priority];
-        }
+        priority.textContent = "prioridade: " + task.priority;
 
-        // 5. o botão de excluir
-        const botaoExcluir = document.createElement('button');
-        botaoExcluir.classList.add('del');
-        botaoExcluir.innerHTML = iconeLixeira;
+        li.append(title, priority);
 
-        // 6. montar tudo dentro do cartão
-        li.append(botaoCheck, info, selo, botaoExcluir);
-        lista.append(li);
+        taskList.appendChild(li);
     });
 }
+
+
+
+//evento de adicionar tarefa
+taskForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const title = titleInput.value.trim(); //remove espaços em branco do início e do fim da string
+    const priority = prioritySelect.value;
+
+    if (title === "") {
+        return;
+    }
+        const newTask = {
+            id: Date.now(),
+            title: title,
+            priority: priority,
+            completed: false
+    };
+        tasks.push(newTask);
+
+        renderTasks();
+
+        taskForm.reset();
+
+        titleInput.focus();
+    
+});
+
+
+
